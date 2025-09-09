@@ -9,50 +9,77 @@
   * {
     box-sizing: border-box;
   }
-  body {
+  html, body {
     margin: 0;
+    height: 100%;
+    background-color: black; /* black outside phone */
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #000; /* black outside phone */
+  }
+  body {
     display: flex;
     justify-content: center;
     align-items: center;
+  }
+  .phone-wrapper {
+    position: relative;
+    /* full viewport height and width to center phone */
     min-height: 100vh;
+    min-width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
   .phone {
     width: 360px;
     height: 720px;
-    background: #fff; /* white inside phone */
+    background: #fff;
     border: 2px solid #000; /* black border */
     border-radius: 32px;
-    box-shadow: none; /* no shadow */
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.50); /* stronger shadow */
     display: flex;
     flex-direction: column;
     overflow: hidden;
     position: relative;
     margin: 20px auto;
   }
-  .top-ribbon {
+  .top-ribbon, .footer-bar {
     background-color: #b22222;
     color: white;
     font-weight: 700;
     font-size: 18px;
     user-select: none;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 12px 20px;
+    cursor: default;
+    position: relative;
+  }
+  /* Horizontal center text in top ribbon with logout on right */
+  .top-ribbon {
     border-radius: 32px 32px 0 0;
+    padding: 12px 20px;
+    justify-content: center;
   }
   .top-ribbon .title {
-    text-indent: 8px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-indent: 0;
   }
   .top-ribbon .logout {
+    position: absolute;
+    right: 20px;
     cursor: pointer;
+  }
+  .footer-bar {
+    border-radius: 0 0 32px 32px;
+    padding: 20px;
+    cursor: pointer; /* full footer clickable */
+    justify-content: center;
   }
   .screen {
     flex: 1;
     overflow-y: auto;
-    background: #fff; /* white inside screen */
+    background: #f5f5f5; /* light grey background */
     padding: 18px 18px 18px 18px;
   }
   h2 {
@@ -69,7 +96,7 @@
     gap: 23px;
   }
   label {
-    color: black; /* question label color black */
+    color: black; /* question label color changed to black */
     font-weight: 600;
     margin-bottom: 5px;
     font-size: 15.5px;
@@ -179,151 +206,130 @@
     font-size: 13px;
     font-weight: 600;
   }
-  .footer-bar {
-    background: #b22222; /* red footer background */
-    color: white; /* white text */
-    font-weight: 700;
-    font-size: 20px;
-    user-select: none;
-    display: flex;
-    justify-content: center; /* center text horizontally */
-    align-items: center;
-    padding: 20px;
-    border-radius: 0 0 32px 32px;
-    cursor: pointer;
-  }
-  .footer-bar:focus {
-    outline: 2px solid #ff4c4c;
-    outline-offset: 2px;
-  }
 </style>
 </head>
 <body>
-  <div class="phone" role="main" aria-label="AgroStar Saathi enhanced registration form">
-    <div class="top-ribbon">
-      <div class="title">Agrostar Saathi</div>
-      <div class="logout" tabindex="0" role="button" aria-label="Logout">Logout</div>
-    </div>
-    <div class="screen">
-      <h2>Registration Form</h2>
-      <form id="registrationForm" novalidate>
-        <div>
-          <label for="name">Your Name*</label>
-          <input id="name" name="name" type="text" placeholder="Please enter your name" required />
-          <small class="validation-message" aria-live="polite"></small>
-        </div>
-        <div>
-          <label for="email">Email ID*</label>
-          <input id="email" name="email" type="email" placeholder="Please enter your email address" required />
-          <small class="validation-message" aria-live="polite"></small>
-        </div>
-        <div>
-          <label for="shopName">Shop Name*</label>
-          <input id="shopName" name="shopName" type="text" placeholder="Enter registered shop name" required />
-          <small class="validation-message" aria-live="polite"></small>
-        </div>
-        <div>
-          <label for="shopAddress">Shop Address*</label>
-          <input id="shopAddress" name="shopAddress" type="text" placeholder="Enter accurate shop address" required />
-          <small class="validation-message" aria-live="polite"></small>
-        </div>
-        <div>
-          <label for="businessType">Business Type*</label>
-          <select id="businessType" name="businessType" required aria-required="true" aria-describedby="businessTypeTip">
-            <option value="" disabled selected>Select type</option>
-            <option value="proprietor">Proprietor</option>
-            <option value="firm">Firm</option>
-            <option value="other">Other</option>
-          </select>
-          <small id="businessTypeTip" class="validation-message" aria-live="polite"></small>
-        </div>
-
-        <!-- Custom Multi-select Dropdown for Business Categories -->
-        <div class="multi-select-dropdown" id="businessCategoriesWrapper">
-          <label for="businessCategoriesBtn" style="color:black;">Business Categories</label>
-          <button type="button" id="businessCategoriesBtn" class="multi-select-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="businessCategoriesLabel businessCategoriesBtn" aria-controls="businessCategoriesMenu">
-            Select business categories
-          </button>
-          <div class="multi-select-menu" id="businessCategoriesMenu" role="listbox" tabindex="-1" aria-multiselectable="true" aria-labelledby="businessCategoriesLabel">
-            <label><input type="checkbox" value="fertilizer" /> Fertilizer</label>
-            <label><input type="checkbox" value="seed" /> Seed</label>
-            <label><input type="checkbox" value="equipment" /> Equipment</label>
-            <label><input type="checkbox" value="other" /> Other</label>
-            <button type="button" class="confirm-btn" id="confirmCategoriesBtn">Confirm</button>
+  <div class="phone-wrapper">
+    <div class="phone" role="main" aria-label="AgroStar Saathi enhanced registration form">
+      <div class="top-ribbon">
+        <div class="title">Agrostar Saathi</div>
+        <div class="logout" tabindex="0" role="button" aria-label="Logout">Logout</div>
+      </div>
+      <div class="screen">
+        <h2>Register Your Shop</h2>
+        <form id="registrationForm" novalidate>
+          <div>
+            <label for="name">Your Name*</label>
+            <input id="name" name="name" type="text" placeholder="Please enter your name" required />
+            <small class="validation-message" aria-live="polite"></small>
           </div>
-          <small id="categoriesTip" class="validation-message" aria-live="polite"></small>
-        </div>
-
-        <div>
-          <label for="state" style="color:black;">State</label>
-          <select id="state" name="state" aria-describedby="stateTip">
-            <option value="" disabled selected>Select state</option>
-            <option value="maharashtra">Maharashtra</option>
-            <option value="karnataka">Karnataka</option>
-            <option value="tamilnadu">Tamil Nadu</option>
-            <option value="gujarat">Gujarat</option>
-          </select>
-          <small id="stateTip" class="validation-message" aria-live="polite"></small>
-        </div>
-        <div>
-          <label for="district" style="color:black;">District</label>
-          <select id="district" name="district" disabled aria-describedby="districtTip">
-            <option value="" disabled selected>Select district</option>
-          </select>
-          <small id="districtTip" class="validation-message" aria-live="polite"></small>
-        </div>
-        <div>
-          <label for="taluka" style="color:black;">Taluka</label>
-          <input id="taluka" name="taluka" type="text" placeholder="Enter taluka/tehsil" />
-          <small class="validation-message" aria-live="polite"></small>
-        </div>
-        <div>
-          <label for="village" style="color:black;">Village</label>
-          <input id="village" name="village" type="text" placeholder="Enter village or locality" />
-          <small class="validation-message" aria-live="polite"></small>
-        </div>
-        <div>
-          <label for="pincode" style="color:black;">Pincode</label>
-          <input id="pincode" name="pincode" type="text" maxlength="6" placeholder="Enter 6 digit pincode" inputmode="numeric" />
-          <small class="validation-message" aria-live="polite"></small>
-        </div>
-        <div>
-          <label for="salesContact" style="color:black;">Sales Contact</label>
-          <input id="salesContact" name="salesContact" type="tel" maxlength="10" placeholder="Enter sales contact number (if available)" inputmode="tel" />
-          <small class="validation-message" aria-live="polite"></small>
-        </div>
-        <div>
-          <label for="referralCode" style="color:black;">Referral Code</label>
-          <input id="referralCode" name="referralCode" type="text" placeholder="Enter referral code if any" />
-          <small class="validation-message" aria-live="polite"></small>
-        </div>
-        <div>
-          <label for="gstNumber" style="color:black;">GST Number</label>
-          <input id="gstNumber" name="gstNumber" type="text" maxlength="15" placeholder="Enter GST number (optional)" />
-          <small class="validation-message" aria-live="polite"></small>
-        </div>
-      </form>
-    </div>
-    <div class="footer-bar" role="button" tabindex="0" aria-label="Continue registration">
-      Continue
+          <div>
+            <label for="email">Email ID*</label>
+            <input id="email" name="email" type="email" placeholder="Please enter your email address" required />
+            <small class="validation-message" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="shopName">Shop Name*</label>
+            <input id="shopName" name="shopName" type="text" placeholder="Enter registered shop name" required />
+            <small class="validation-message" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="shopAddress">Shop Address*</label>
+            <input id="shopAddress" name="shopAddress" type="text" placeholder="Enter accurate shop address" required />
+            <small class="validation-message" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="businessType">Business Type*</label>
+            <select id="businessType" name="businessType" required aria-required="true" aria-describedby="businessTypeTip">
+              <option value="" disabled selected>Select type</option>
+              <option value="proprietor">Proprietor</option>
+              <option value="firm">Firm</option>
+              <option value="other">Other</option>
+            </select>
+            <small id="businessTypeTip" class="validation-message" aria-live="polite"></small>
+          </div>
+          <!-- Custom Multi-select Dropdown for Business Categories -->
+          <div class="multi-select-dropdown" id="businessCategoriesWrapper">
+            <label for="businessCategoriesBtn" style="color:black;">Business Categories*</label>
+            <button type="button" id="businessCategoriesBtn" class="multi-select-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="businessCategoriesLabel businessCategoriesBtn" aria-controls="businessCategoriesMenu">
+              Select business categories
+            </button>
+            <div class="multi-select-menu" id="businessCategoriesMenu" role="listbox" tabindex="-1" aria-multiselectable="true" aria-labelledby="businessCategoriesLabel">
+              <label><input type="checkbox" value="fertilizer" /> Fertilizer</label>
+              <label><input type="checkbox" value="seed" /> Seed</label>
+              <label><input type="checkbox" value="equipment" /> Equipment</label>
+              <label><input type="checkbox" value="other" /> Other</label>
+              <button type="button" class="confirm-btn" id="confirmCategoriesBtn">Confirm</button>
+            </div>
+            <small id="categoriesTip" class="validation-message" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="state" style="color:black;">State*</label>
+            <select id="state" name="state" required aria-required="true" aria-describedby="stateTip">
+              <option value="" disabled selected>Select state</option>
+              <option value="maharashtra">Maharashtra</option>
+              <option value="karnataka">Karnataka</option>
+              <option value="tamilnadu">Tamil Nadu</option>
+              <option value="gujarat">Gujarat</option>
+            </select>
+            <small id="stateTip" class="validation-message" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="district" style="color:black;">District*</label>
+            <select id="district" name="district" required disabled aria-required="true" aria-describedby="districtTip">
+              <option value="" disabled selected>Select district</option>
+            </select>
+            <small id="districtTip" class="validation-message" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="taluka" style="color:black;">Taluka*</label>
+            <input id="taluka" name="taluka" type="text" placeholder="Enter taluka/tehsil" required />
+            <small class="validation-message" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="village" style="color:black;">Village*</label>
+            <input id="village" name="village" type="text" placeholder="Enter village or locality" required />
+            <small class="validation-message" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="pincode" style="color:black;">Pincode*</label>
+            <input id="pincode" name="pincode" type="text" maxlength="6" placeholder="Enter 6 digit pincode" inputmode="numeric" required />
+            <small class="validation-message" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="salesContact" style="color:black;">Sales Contact</label>
+            <input id="salesContact" name="salesContact" type="tel" maxlength="10" placeholder="Enter sales contact number (if available)" inputmode="tel" />
+            <small class="validation-message" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="referralCode" style="color:black;">Referral Code</label>
+            <input id="referralCode" name="referralCode" type="text" placeholder="Enter referral code if any" />
+            <small class="validation-message" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="gstNumber" style="color:black;">GST Number</label>
+            <input id="gstNumber" name="gstNumber" type="text" maxlength="15" placeholder="Enter GST number (optional)" />
+            <small class="validation-message" aria-live="polite"></small>
+          </div>
+        </form>
+      </div>
+      <div class="footer-bar" role="button" tabindex="0" aria-label="Continue registration">
+        Continue
+      </div>
     </div>
   </div>
-
 <script>
   (() => {
     const form = document.getElementById('registrationForm');
     const footerBar = document.querySelector('.footer-bar');
-
     const stateSelect = document.getElementById('state');
     const districtSelect = document.getElementById('district');
     const pincodeInput = document.getElementById('pincode');
-
     // For business categories multi-select
     const multiSelectBtn = document.getElementById('businessCategoriesBtn');
     const multiSelectMenu = document.getElementById('businessCategoriesMenu');
     const confirmCategoriesBtn = document.getElementById('confirmCategoriesBtn');
     const categoriesTip = document.getElementById('categoriesTip');
-
     // Sample districts based on selected state
     const districtsByState = {
       maharashtra: ['Pune', 'Nagpur', 'Mumbai', 'Nashik'],
@@ -331,13 +337,11 @@
       tamilnadu: ['Chennai', 'Coimbatore', 'Madurai', 'Salem'],
       gujarat: ['Ahmedabad', 'Surat', 'Vadodara', 'Rajkot']
     };
-
     // Show/hide multi-select dropdown menu
     multiSelectBtn.addEventListener('click', () => {
       const shown = multiSelectMenu.classList.toggle('show');
       multiSelectBtn.setAttribute('aria-expanded', shown);
     });
-
     // Close dropdown if clicked outside
     document.addEventListener('click', e => {
       if (!document.getElementById('businessCategoriesWrapper').contains(e.target)) {
@@ -345,7 +349,6 @@
         multiSelectBtn.setAttribute('aria-expanded', 'false');
       }
     });
-
     confirmCategoriesBtn.addEventListener('click', () => {
       const checkedBoxes = multiSelectMenu.querySelectorAll('input[type="checkbox"]:checked');
       if (checkedBoxes.length === 0) {
@@ -358,7 +361,6 @@
         multiSelectBtn.setAttribute('aria-expanded', 'false');
       }
     });
-
     // Populate district select based on selected state
     stateSelect.addEventListener('change', () => {
       const selectedState = stateSelect.value;
@@ -375,12 +377,10 @@
         districtSelect.disabled = true;
       }
     });
-
     // Enforce digits only on pincode, max 6 chars
     pincodeInput.addEventListener('input', () => {
       pincodeInput.value = pincodeInput.value.replace(/\D/g, '').slice(0,6);
     });
-
     // Validation helper function
     function validateField(field, message) {
       const small = field.parentElement.querySelector('small.validation-message');
@@ -392,7 +392,6 @@
         return true;
       }
     }
-
     // Validate multi-select categories
     function validateCategories() {
       const checkedBoxes = multiSelectMenu.querySelectorAll('input[type="checkbox"]:checked');
@@ -403,11 +402,9 @@
       categoriesTip.textContent = '';
       return true;
     }
-
     // Overall form validation
     function validateForm() {
       form.querySelectorAll('small.validation-message').forEach(s => s.textContent = '');
-
       const validations = [
         () => validateField(form.name, 'Please enter your name'),
         () => validateField(form.email, 'Please enter a valid email address'),
@@ -421,12 +418,27 @@
           return true;
         },
         () => validateCategories(),
-        () => true, // State optional
-        () => true, // District optional
-        () => true, // Taluka optional
-        () => true, // Village optional
         () => {
-          if (form.pincode.value && form.pincode.value.length !== 6) {
+          if (!form.state.value) {
+            form.state.parentElement.querySelector('small.validation-message').textContent = 'Please select a state';
+            return false;
+          }
+          return true;
+        },
+        () => {
+          if (!form.district.value) {
+            form.district.parentElement.querySelector('small.validation-message').textContent = 'Please select a district';
+            return false;
+          }
+          return true;
+        },
+        () => validateField(form.taluka, 'Please enter taluka/tehsil'),
+        () => validateField(form.village, 'Please enter village or locality'),
+        () => {
+          if (!form.pincode.value) {
+            form.pincode.parentElement.querySelector('small.validation-message').textContent = 'Please enter pincode';
+            return false;
+          } else if (form.pincode.value.length !== 6) {
             form.pincode.parentElement.querySelector('small.validation-message').textContent = 'Pincode must be exactly 6 digits';
             return false;
           }
@@ -440,7 +452,6 @@
           return true;
         }
       ];
-
       for (let v of validations) {
         if (!v()) {
           // Focus first invalid field
@@ -454,9 +465,7 @@
       }
       return true;
     }
-
-    // Make continue text clickable with keyboard support
-    const footerBar = document.querySelector('.footer-bar');
+    // Make entire footer clickable as continue button
     footerBar.addEventListener('click', () => {
       if (validateForm()) {
         alert('Registration successful!');
@@ -472,7 +481,6 @@
         footerBar.click();
       }
     });
-
     // Initially disable district select
     districtSelect.disabled = true;
   })();
